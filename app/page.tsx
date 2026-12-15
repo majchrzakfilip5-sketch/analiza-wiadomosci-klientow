@@ -88,11 +88,14 @@ export default function ProductsToFixPage() {
                   </span>
                 </dd>
               </div>
-              <div className="stats__item">
-                <dt>Trzy pierwsze produkty</dt>
+              <div
+                className="stats__item"
+                title="Udział trzech produktów z góry rankingu we wszystkich wiadomościach"
+              >
+                <dt>Top 3 produkty</dt>
                 <dd>
                   {formatPercent(topThreeShare)}
-                  <span className="stats__aside">wiadomości</span>
+                  <span className="stats__aside">wszystkich</span>
                 </dd>
               </div>
             </dl>

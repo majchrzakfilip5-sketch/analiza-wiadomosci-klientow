@@ -14,6 +14,7 @@
   --accent-ink: #0c1420;
   --bar-main: #7ea6d6;
   --bar-rest: #4c5157;
+  --warn: #c98a6b;
 
   --radius: 8px;
   --radius-sm: 4px;
@@ -1129,7 +1130,7 @@ textarea {
 .alert {
   margin-top: 16px;
   padding-left: 14px;
-  border-left: 1.5px solid var(--cat-uszkodzenie_transport);
+  border-left: 1.5px solid var(--warn);
   color: var(--text-muted);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -1174,7 +1175,7 @@ textarea {
 }
 
 .counter--over {
-  color: var(--cat-uszkodzenie_transport);
+  color: var(--warn);
 }
 
 .form-row {

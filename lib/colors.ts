@@ -1,17 +1,17 @@
 import type { CategoryId } from "@/lib/sources/types";
 
 /**
- * Paleta kategorii dla ciemnego tła. Używana tylko tam, gdzie kategorie trzeba
- * od siebie odróżnić na jednym wykresie (przyczyny w czasie). Kolejność kolorów
- * jest sprawdzona pod kątem rozróżnialności, także przy zaburzeniach widzenia barw.
+ * Kolory kategorii na wykresie przyczyn w czasie: jedna stonowana gama zamiast
+ * sześciu nasyconych barw. Trzy odcienie akcentu i trzy szarości, ułożone tak,
+ * żeby sąsiednie warstwy słupka wyraźnie różniły się jasnością.
  */
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
-  uszkodzenie_transport: "#c07a4c",
-  rozmiar: "#4f9a84",
-  status_przesylki: "#9277a8",
-  parametry: "#b99550",
-  jakosc_reklamacja: "#c0627a",
-  inne: "#8d9a58",
+  uszkodzenie_transport: "#7ea6d6",
+  rozmiar: "#3f5f86",
+  status_przesylki: "#b9cce4",
+  parametry: "#5d636a",
+  jakosc_reklamacja: "#9ca3aa",
+  inne: "#3a3f44",
 };
 
 export const SURFACE = "#16181a";
