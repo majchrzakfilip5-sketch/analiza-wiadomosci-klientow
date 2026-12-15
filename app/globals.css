@@ -2168,3 +2168,19 @@ input[type="text"]:hover {
     padding: 0;
   }
 }
+
+/* wiadomość dodana w sesji: jedna kreska przy lewej krawędzi wiersza,
+   nie przy każdej komórce (wcześniej wchodziła w tekst kolejnych kolumn) */
+.msg-table tr.is-added td {
+  box-shadow: none;
+}
+
+.msg-table tr.is-added td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+@media (max-width: 860px) {
+  .msg-table tr.is-added td:first-child {
+    box-shadow: none;
+  }
+}
