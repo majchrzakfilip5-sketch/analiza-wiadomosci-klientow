@@ -73,11 +73,17 @@ export default function ProductsToFixPage() {
             <dl className="stats">
               <div className="stats__item">
                 <dt>Wiadomości</dt>
-                <dd>{messages.length}</dd>
+                <dd>
+                  {messages.length}
+                  <span className="stats__aside">z 3 miesięcy</span>
+                </dd>
               </div>
               <div className="stats__item">
                 <dt>Produkty</dt>
-                <dd>{rows.length}</dd>
+                <dd>
+                  {rows.length}
+                  <span className="stats__aside">z wiadomościami</span>
+                </dd>
               </div>
               <div className="stats__item">
                 <dt>Do uniknięcia</dt>
@@ -161,7 +167,7 @@ export default function ProductsToFixPage() {
             )}
           </section>
 
-          <section className="section">
+          <section className="section section--how">
             <HowItWorks />
             <DataNote />
           </section>

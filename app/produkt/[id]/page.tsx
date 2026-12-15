@@ -65,7 +65,7 @@ export default function ProductPage() {
         </div>
       </div>
 
-      <div className="grid-side">
+      <div className="grid-side grid-side--aside-first">
         <div className="stack">
           <div className="chart-card">
             <div className="chart-card__head">

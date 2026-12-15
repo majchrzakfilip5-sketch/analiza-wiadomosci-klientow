@@ -1416,7 +1416,7 @@ input[type="text"]:hover {
   border-bottom-color: var(--hairline-strong);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .msg-table thead {
     display: none;
   }
@@ -2163,7 +2163,7 @@ input[type="text"]:hover {
 }
 
 /* tabela wiadomości: nazwa produktu w jednej linii z resztą wiersza */
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   .msg-table__product {
     padding: 0;
   }
@@ -2179,8 +2179,225 @@ input[type="text"]:hover {
   box-shadow: inset 2px 0 0 var(--accent);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .msg-table tr.is-added td:first-child {
     box-shadow: none;
+  }
+}
+
+/* ---------------------------------------------------------------- responsywność, wersja 2 */
+
+/* rząd statystyk: liczba, a pod nią krótki dopisek; nic się nie zawija w bok */
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stats dd {
+  display: block;
+}
+
+.stats__aside {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* liczby w panelu produktu: trzy równe kolumny */
+.detail__figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* laptopy 1041-1439 px: węższy pasek boczny i marginesy, żeby ranking miał miejsce */
+@media (min-width: 1041px) and (max-width: 1439px) {
+  .app {
+    grid-template-columns: 236px minmax(0, 1fr);
+  }
+
+  .sidenav {
+    white-space: nowrap;
+  }
+
+  .sidebar {
+    padding-inline: 16px;
+  }
+
+  .content {
+    padding: 28px 28px 56px;
+  }
+
+  .topbar,
+  .appfooter {
+    padding-inline: 28px;
+  }
+
+  .home {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+    gap: 24px;
+  }
+
+  .row,
+  .rows-head {
+    grid-template-columns: 20px minmax(0, 1fr) 104px 40px 52px;
+    gap: 12px;
+  }
+
+  .detail {
+    padding: 20px 18px 18px;
+  }
+}
+
+/* tablety i telefony: panel produktu zaraz pod rankingiem, "Jak to działa" na końcu */
+@media (max-width: 1040px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .home__main {
+    display: contents;
+  }
+
+  .home .detail {
+    order: 1;
+    margin-top: 32px;
+  }
+
+  .home .section--how {
+    order: 2;
+  }
+}
+
+/* kroki w jednym rzędzie, gdy jest miejsce; na telefonie jeden pod drugim */
+@media (min-width: 681px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* strona produktu na wąskim ekranie: najpierw główna przyczyna i rekomendacja */
+@media (max-width: 900px) {
+  .grid-side--aside-first > :last-child {
+    order: -1;
+  }
+
+  /* lista przykładów bez własnego przewijania wewnątrz strony */
+  .chip-list {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* telefon: filtry na całą szerokość, jeden pod drugim */
+@media (max-width: 680px) {
+  .filters .field,
+  .filters .field--grow {
+    flex: 1 1 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .filters select,
+  .filters input {
+    width: 100%;
+  }
+
+  .filters__spacer {
+    display: none;
+  }
+
+  .filters__count {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* tabela wiadomości na mniejszych laptopach: nazwy produktów i przyczyn mogą się
+   zawijać, żeby kolumna Status mieściła się bez przewijania w bok */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .msg-table__product,
+  .msg-table td:nth-child(4),
+  .msg-table th:nth-child(4) {
+    white-space: normal;
+  }
+
+  .msg-table__text {
+    min-width: 200px;
+  }
+
+  .msg-table td,
+  .msg-table th {
+    padding-right: 12px;
+  }
+}
+
+/* baza wiadomości w układzie listy (tablet, telefon): zwarta karta zamiast
+   sześciu osobnych linii. Produkt, linia z danymi, treść. */
+@media (max-width: 1100px) {
+  .msg-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    padding: 14px 0;
+  }
+
+  .msg-table tbody td {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .msg-table tbody td:nth-child(2) {
+    order: 0;
+    flex-basis: 100%;
+  }
+
+  .msg-table tbody td:nth-child(2) .msg-table__product {
+    padding: 0;
+    color: var(--text);
+    white-space: normal;
+  }
+
+  .msg-table tbody td:nth-child(1),
+  .msg-table tbody td:nth-child(3),
+  .msg-table tbody td:nth-child(4),
+  .msg-table tbody td:nth-child(6) {
+    order: 1;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .msg-table tbody td:nth-child(5) {
+    order: 2;
+    flex-basis: 100%;
+    margin-top: 6px;
+    color: var(--text-muted);
+  }
+
+  .msg-table tbody tr.is-added {
+    padding-left: 12px;
   }
 }
