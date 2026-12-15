@@ -83,9 +83,9 @@ export function summarize(messages: AnalyzedMessage[]): Summary {
 
 /**
  * O ile wiadomości inna przyczyna musi wyprzedzić obecną główną, żeby zmienić
- * rekomendację. Pojedyncza wiadomość nie zmienia wniosków.
+ * rekomendację. Wystarczy przewaga jednej wiadomości: remis nie zmienia wniosków.
  */
-export const SHIFT_LEAD = 3;
+export const SHIFT_LEAD = 1;
 
 export interface Recommendation {
   cause: CategoryId;

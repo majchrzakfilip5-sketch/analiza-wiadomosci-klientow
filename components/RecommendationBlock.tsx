@@ -1,5 +1,5 @@
 import { AiMark } from "@/components/AiMark";
-import { SHIFT_LEAD, type ProductRow } from "@/lib/analytics";
+import type { ProductRow } from "@/lib/analytics";
 import { categoryLabel } from "@/lib/categories";
 
 /** Rekomendacja dla produktu wraz z informacją, czy i kiedy zmienią ją wiadomości z sesji. */
@@ -45,7 +45,7 @@ export function RecommendationBlock({
       {!rec.updated && row.added > 0 && challenger && (
         <p className="reco-note">
           Wiadomości z tej sesji: {row.added}. Rekomendacja zmieni się, gdy inna przyczyna
-          wyprzedzi główną o {SHIFT_LEAD} wiadomości. Najbliżej jest{" "}
+          wyprzedzi główną. Najbliżej jest{" "}
           {categoryLabel(challenger.category).toLowerCase()}: brakuje jeszcze {challenger.needed} wiadomości.
         </p>
       )}

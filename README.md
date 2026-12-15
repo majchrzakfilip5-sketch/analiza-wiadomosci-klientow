@@ -87,9 +87,9 @@ i od razu widać je we wszystkich widokach. Odświeżenie strony oraz przycisk
 „Przywróć dane demo" przywracają sam zestaw demo. W wersji docelowej ten zapis
 trafiałby do bazy danych.
 
-Pojedyncza wiadomość nie zmienia wniosków. Rekomendacja dla produktu zmienia się
-dopiero wtedy, gdy inna przyczyna wyprzedzi dotychczasową główną o co najmniej
-3 wiadomości (`SHIFT_LEAD` w `lib/analytics.ts`). Wtedy w miejsce rekomendacji
+Rekomendacja dla produktu zmienia się, gdy inna przyczyna wyprzedzi dotychczasową
+główną choćby o jedną wiadomość; sam remis nie zmienia wniosków (`SHIFT_LEAD`
+w `lib/analytics.ts`). Wtedy w miejsce rekomendacji
 policzonej z góry pojawia się rekomendacja dla nowej przyczyny
 (`lib/recommendations.ts`) z informacją, co się zmieniło. Panel na żywo po każdym
 sprawdzeniu mówi, czy wiadomość potwierdziła główną przyczynę, czy zmieniła wnioski

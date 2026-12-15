@@ -5,7 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { AiMark } from "@/components/AiMark";
 import { CategoryMark } from "@/components/CategoryMark";
 import { useData } from "@/components/DataProvider";
-import { SHIFT_LEAD, buildProductRows, neededToShift } from "@/lib/analytics";
+import { buildProductRows, neededToShift } from "@/lib/analytics";
 import { CHANNELS, categoryLabel, channelLabel } from "@/lib/categories";
 import { EXAMPLES } from "@/lib/examples";
 import { placeholderFor } from "@/lib/placeholders";
@@ -303,7 +303,7 @@ function ImpactBlock({ result, row }: { result: Result; row: ProductRow }) {
   let text: string;
 
   if (flipped) {
-    text = `Ta wiadomość zmieniła wnioski. Przyczyna „${categoryLabel(category).toLowerCase()}” wyprzedziła dotychczasową główną o co najmniej ${SHIFT_LEAD} wiadomości, więc rekomendacja dla produktu jest teraz inna.`;
+    text = `Ta wiadomość zmieniła wnioski. Przyczyna „${categoryLabel(category).toLowerCase()}” wyprzedziła dotychczasową główną, więc rekomendacja dla produktu jest teraz inna.`;
   } else if (category === main.category) {
     text = `Potwierdza główną przyczynę produktu: ${mainLabel}, teraz ${main.count} z ${row.total} wiadomości. Rekomendacja bez zmian.`;
   } else if (category === "inne") {
@@ -312,7 +312,7 @@ function ImpactBlock({ result, row }: { result: Result; row: ProductRow }) {
     const needed = neededToShift(row, category);
     const after =
       needed === 1 ? "po jeszcze jednej wiadomości" : `po ${needed} kolejnych wiadomościach`;
-    text = `Rekomendacja bez zmian. Główna przyczyna produktu to nadal ${mainLabel} (${main.count} z ${row.total}), a wnioski zmieniają się dopiero, gdy inna przyczyna wyprzedzi ją o ${SHIFT_LEAD} wiadomości. Dla przyczyny „${categoryLabel(category).toLowerCase()}” nastąpi to ${after}.`;
+    text = `Rekomendacja bez zmian. Główna przyczyna produktu to nadal ${mainLabel} (${main.count} z ${row.total}), a wnioski zmienią się, gdy inna przyczyna ją wyprzedzi. Dla przyczyny „${categoryLabel(category).toLowerCase()}” nastąpi to ${after}.`;
   }
 
   return (
